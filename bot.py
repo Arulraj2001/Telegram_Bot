@@ -1,9 +1,10 @@
 from telegram import Update
 from telegram.ext import Application, MessageHandler, filters, ContextTypes
+import os
 
-# Replace with your values
-BOT_TOKEN = "8205774550:AAHAv9hcwCXw8jv-yFgcGZnpt6CfxmQqibY"
-ADMIN_ID = 1407281030   # your Telegram user ID
+# Read from environment variables
+BOT_TOKEN = os.getenv("BOT_TOKEN")
+ADMIN_ID = int(os.getenv("ADMIN_CHAT_ID"))
 
 async def forward_to_admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Forward any user message to the admin chat."""
